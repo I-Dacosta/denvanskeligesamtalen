@@ -3,6 +3,7 @@ import path from "path";
 import { buildConfig } from "payload";
 import { fileURLToPath } from "url";
 import sharp from "sharp";
+import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 
 import { richTextEditor } from "./lib/editor.ts";
 import { Users } from "./collections/Users.ts";
@@ -32,7 +33,13 @@ export default buildConfig({
     url: process.env.DATABASE_URL || "",
   }),
   sharp,
-  plugins: [],
+  plugins: process.env.VERCEL ? [
+    vercelBlobStorage({
+      collections: { media: true },
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+      clientUploads: true,
+    }),
+  ] : [],
   // Leave serverURL undefined in local dev so Payload emits relative media
   // URLs (e.g. /api/media/file/...). Absolute localhost URLs break whenever the
   // dev server runs on a port other than 3000. In production we use the real URL.

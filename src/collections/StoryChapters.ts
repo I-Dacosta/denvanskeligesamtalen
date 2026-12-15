@@ -61,7 +61,7 @@ export const StoryChapters: CollectionConfig = {
       editor: chapterEditor,
       required: true,
       admin: {
-        description: 'Select text, then choose a size, font or color. Press Enter for a paragraph or Shift+Enter for a line break.',
+        description: 'Select text to style it. Drop an image into the text or add one from the + menu. Hover over an image and drag the six-dot handle to move it. Use the image edit button to set its size, alignment and caption.',
       },
       hooks: {
         afterRead: [normalizeChapterText],

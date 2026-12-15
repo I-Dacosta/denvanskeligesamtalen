@@ -4,6 +4,7 @@ import {
   TextStateFeature,
   defaultColors,
   createServerFeature,
+  UploadFeature,
 } from "@payloadcms/richtext-lexical";
 
 export const textStyles: NonNullable<Parameters<typeof TextStateFeature>[0]>["state"] = {
@@ -63,7 +64,38 @@ const chapterTextStyles = createServerFeature({
 
 export const chapterEditor = lexicalEditor({
   features: ({ defaultFeatures }) => [
-    ...defaultFeatures,
+    ...defaultFeatures.filter(({ key }) => key !== "upload"),
+    UploadFeature({
+      collections: {
+        media: {
+          fields: [
+            {
+              name: "alignment",
+              label: "Image alignment",
+              type: "select",
+              defaultValue: "center",
+              options: [
+                { label: "Left", value: "left" },
+                { label: "Center", value: "center" },
+                { label: "Right", value: "right" },
+              ],
+            },
+            {
+              name: "width",
+              label: "Image size",
+              type: "select",
+              defaultValue: "full",
+              options: [
+                { label: "Full width", value: "full" },
+                { label: "Three-quarter width", value: "three-quarter" },
+                { label: "Half width", value: "half" },
+              ],
+            },
+            { name: "caption", label: "Caption (optional)", type: "text" },
+          ],
+        },
+      },
+    }),
     FixedToolbarFeature(),
     chapterTextStyles(),
   ],

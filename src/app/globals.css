@@ -77,3 +77,21 @@ body {
 .chapter-text h4 { font-size: 1em; }
 .chapter-text > :first-child { margin-top: 0; }
 .chapter-text > :last-child { margin-bottom: 0; }
+
+.chapter-image {
+  margin: 2rem auto;
+  max-width: 100%;
+}
+.chapter-image--full { width: 100%; }
+.chapter-image--three-quarter { width: 75%; }
+.chapter-image--half { width: 50%; }
+.chapter-image--left { margin-left: 0; margin-right: auto; }
+.chapter-image--right { margin-left: auto; margin-right: 0; }
+.chapter-text .chapter-image img { display: block; width: 100%; height: auto; margin: 0; }
+.chapter-image figcaption {
+  margin-top: 0.6rem;
+  color: #525252;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: start;
+}

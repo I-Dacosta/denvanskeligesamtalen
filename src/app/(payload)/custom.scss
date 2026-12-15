@@ -1,0 +1,8 @@
+.draggable-block-menu .icon {
+  opacity: 0.85;
+}
+
+.draggable-block-menu:focus-visible {
+  outline: 2px solid var(--theme-elevation-800);
+  outline-offset: 2px;
+}
