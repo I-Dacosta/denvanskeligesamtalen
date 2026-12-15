@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { slugify } from "@/lib/slugify";
 
 export type ChapterNavItem = {
-  subtitle?: string;
+  subtitle?: string | null;
 };
 
 /**
@@ -22,8 +22,8 @@ export function ChapterNav({
   if (!chapters || chapters.length === 0) return null;
 
   return (
-    <nav className="w-full px-6 pt-24 md:pt-28">
-      <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-lg md:text-2xl font-light">
+    <nav className="w-full px-4 pt-8 md:pt-28" aria-label="Kapitler">
+      <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-base sm:gap-x-10 sm:text-lg md:text-xl">
         {chapters.map((c) => {
           const slug = slugify(c.subtitle);
           const isActive = slug === activeSlug;
@@ -31,11 +31,12 @@ export function ChapterNav({
             <li key={slug}>
               <Link
                 href={`/kapittel/${slug}`}
+                aria-current={isActive ? "page" : undefined}
                 className={clsx(
                   "transition-colors",
                   isActive
                     ? "text-neutral-900"
-                    : "text-neutral-400 hover:text-neutral-900"
+                    : "text-neutral-500 hover:text-neutral-900"
                 )}
               >
                 {c.subtitle}

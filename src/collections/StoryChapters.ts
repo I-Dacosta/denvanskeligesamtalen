@@ -1,11 +1,16 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, FieldHook } from 'payload'
 import { colorField } from '../fields/color'
+import { chapterTextFromPlaintext } from '../lib/chapterText'
+import { chapterEditor, chapterTitleEditor } from '../lib/editor'
+
+const normalizeChapterText: FieldHook = ({ value }) =>
+  typeof value === 'string' ? chapterTextFromPlaintext(value) : value
 
 export const StoryChapters: CollectionConfig = {
   slug: 'story-chapters',
   admin: {
     useAsTitle: 'subtitle',
-    description: 'Manage scroll story chapters',
+    description: 'Manage chapter pages and their navigation order.',
     defaultColumns: ['subtitle', 'order'],
   },
   access: {
@@ -24,7 +29,10 @@ export const StoryChapters: CollectionConfig = {
     {
       name: 'subtitle',
       type: 'text',
-      label: 'Subtitle',
+      label: 'Navigation label',
+      admin: {
+        description: 'Used in the chapter menu and page URL.',
+      },
     },
     {
       name: 'titleLine1',
@@ -38,10 +46,27 @@ export const StoryChapters: CollectionConfig = {
       label: 'Title Line 2',
     },
     {
+      name: 'formattedTitle',
+      type: 'richText',
+      label: 'Formatted title (optional)',
+      editor: chapterTitleEditor,
+      admin: {
+        description: 'Overrides the title lines on the page. Select text to change its size, font or color. Leave empty to use the title lines.',
+      },
+    },
+    {
       name: 'text',
-      type: 'textarea',
-      label: 'Description Text',
+      type: 'richText',
+      label: 'Chapter text',
+      editor: chapterEditor,
       required: true,
+      admin: {
+        description: 'Select text, then choose a size, font or color. Press Enter for a paragraph or Shift+Enter for a line break.',
+      },
+      hooks: {
+        afterRead: [normalizeChapterText],
+        beforeValidate: [normalizeChapterText],
+      },
     },
     colorField('textColor', 'Text color', {
       admin: { description: 'Chapter text color (default: dark).' },

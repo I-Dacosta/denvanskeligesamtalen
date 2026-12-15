@@ -3,7 +3,34 @@ import {
   FixedToolbarFeature,
   TextStateFeature,
   defaultColors,
+  createServerFeature,
 } from "@payloadcms/richtext-lexical";
+
+export const textStyles: NonNullable<Parameters<typeof TextStateFeature>[0]>["state"] = {
+  color: {
+    defaultColor: { label: "Default color", css: { color: "inherit" } },
+    ...defaultColors.text,
+    brandBlue: { label: "Brand Blue", css: { color: "#1d4ed8" } },
+    neutral: { label: "Neutral", css: { color: "#404040" } },
+  },
+  size: {
+    defaultSize: { label: "Default size", css: { "font-size": "inherit" } },
+    tiny: { label: "75%", css: { "font-size": "0.75em" } },
+    small: { label: "85%", css: { "font-size": "0.85em" } },
+    medium: { label: "100%", css: { "font-size": "1em" } },
+    bigger: { label: "110%", css: { "font-size": "1.1em" } },
+    large: { label: "125%", css: { "font-size": "1.25em" } },
+    larger: { label: "150%", css: { "font-size": "1.5em" } },
+    xlarge: { label: "160%", css: { "font-size": "1.6em" } },
+    huge: { label: "200%", css: { "font-size": "2em" } },
+  },
+  font: {
+    defaultFont: { label: "Default font", css: { "font-family": "inherit" } },
+    sans: { label: "Sans serif", css: { "font-family": "Arial, Helvetica, sans-serif" } },
+    serif: { label: "Serif", css: { "font-family": "Georgia, 'Times New Roman', serif" } },
+    mono: { label: "Monospace", css: { "font-family": "ui-monospace, 'SF Mono', monospace" } },
+  },
+};
 
 /**
  * Shared rich-text editor used across every `richText` field.
@@ -22,24 +49,33 @@ export const richTextEditor = lexicalEditor({
   features: ({ defaultFeatures }) => [
     ...defaultFeatures,
     FixedToolbarFeature(),
-    TextStateFeature({
-      // prettier-ignore
-      state: {
-        color: {
-          ...defaultColors,
-          brandBlue: { label: "Brand Blue", css: { color: "#1d4ed8" } },
-          neutral: { label: "Neutral", css: { color: "#404040" } },
-        },
-        size: {
-          small: { label: "Small", css: { "font-size": "0.85em" } },
-          large: { label: "Large", css: { "font-size": "1.25em" } },
-          xlarge: { label: "Extra Large", css: { "font-size": "1.6em" } },
-        },
-        font: {
-          serif: { label: "Serif", css: { "font-family": "Georgia, 'Times New Roman', serif" } },
-          mono: { label: "Monospace", css: { "font-family": "ui-monospace, 'SF Mono', monospace" } },
-        },
-      },
-    }),
+    TextStateFeature({ state: textStyles }),
+  ],
+});
+
+const chapterTextStyles = createServerFeature({
+  key: "textState",
+  feature: {
+    ClientFeature: "/components/admin/ChapterTextStyles#ChapterTextStyles",
+    clientFeatureProps: { state: textStyles },
+  },
+});
+
+export const chapterEditor = lexicalEditor({
+  features: ({ defaultFeatures }) => [
+    ...defaultFeatures,
+    FixedToolbarFeature(),
+    chapterTextStyles(),
+  ],
+});
+
+export const chapterTitleEditor = lexicalEditor({
+  features: ({ defaultFeatures }) => [
+    ...defaultFeatures.filter(({ key }) => [
+      "bold", "italic", "underline", "strikethrough", "subscript",
+      "superscript", "paragraph", "align", "toolbarInline",
+    ].includes(key)),
+    FixedToolbarFeature(),
+    chapterTextStyles(),
   ],
 });

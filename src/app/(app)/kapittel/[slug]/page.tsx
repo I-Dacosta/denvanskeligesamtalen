@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { convertLexicalToPlaintext } from "@payloadcms/richtext-lexical/plaintext";
 import { getPayload } from "payload";
 import config from "@payload-config";
 
 import { Navbar } from "@/components/Navbar";
 import { ChapterNav } from "@/components/ChapterNav";
-import { ChapterArticle, type Chapter } from "@/components/ChapterArticle";
+import { ChapterArticle } from "@/components/ChapterArticle";
 import { slugify } from "@/lib/slugify";
 
 export const dynamic = "force-dynamic";
@@ -24,12 +25,9 @@ async function getData() {
       }),
     ]);
     return {
-      chapters: chapters.docs as unknown as (Chapter & { order: number })[],
+      chapters: chapters.docs,
       navigation: navigation.docs[0] || null,
-      pages: pages.docs.map((p: { title: string; slug: string }) => ({
-        title: p.title,
-        slug: p.slug,
-      })),
+      pages: pages.docs.flatMap(({ title, slug }) => slug ? [{ title, slug }] : []),
     };
   } catch (error) {
     console.error("Error fetching chapter data:", error);
@@ -47,8 +45,9 @@ export async function generateMetadata({
   const chapter = chapters.find((c) => slugify(c.subtitle) === slug);
   if (!chapter) return {};
   return {
-    title: `${chapter.titleLine1} ${chapter.titleLine2 ?? ""}`.trim(),
-    description: chapter.text,
+    title: (chapter.formattedTitle && convertLexicalToPlaintext({ data: chapter.formattedTitle })
+      .replace(/\s+/g, " ").trim()) || `${chapter.titleLine1} ${chapter.titleLine2 ?? ""}`.trim(),
+    description: convertLexicalToPlaintext({ data: chapter.text }).replace(/\s+/g, " ").trim(),
   };
 }
 

@@ -41,3 +41,39 @@ body {
 .rich-text hr { border: 0; border-top: 1px solid #e5e5e5; margin: 2rem 0; }
 .rich-text img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 1rem 0; }
 .rich-text :where(ul, ol) :where(ul, ol) { margin: 0.25rem 0; }
+
+.chapter-title {
+  font-size: clamp(1.75rem, 1rem + 4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.chapter-text {
+  max-width: 34em;
+  margin-top: 1.35em;
+  font-size: clamp(1.0625rem, 0.94rem + 0.35vw, 1.1875rem);
+  line-height: 1.6;
+}
+
+.chapter-text p {
+  margin-bottom: 1.1em;
+  text-wrap: pretty;
+}
+
+.chapter-text p[style*="justify"] {
+  hyphens: auto;
+  hyphenate-limit-chars: 8 4 3;
+}
+
+.chapter-text :is(h1, h2, h3, h4, h5, h6) {
+  margin: 1.75em 0 0.5em;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.chapter-text h2 { font-size: 1.5em; }
+.chapter-text h3 { font-size: 1.25em; }
+.chapter-text h4 { font-size: 1em; }
+.chapter-text > :first-child { margin-top: 0; }
+.chapter-text > :last-child { margin-bottom: 0; }
