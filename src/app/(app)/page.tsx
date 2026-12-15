@@ -1,6 +1,7 @@
 import { HeroSliced } from "@/components/HeroSliced";
-import { Navbar } from "@/components/Navbar";
+import { AboutSection } from "@/components/AboutSection";
 import { slugify } from "@/lib/slugify";
+import { convertLexicalToPlaintext } from "@payloadcms/richtext-lexical/plaintext";
 import { getPayload } from "payload";
 import config from "@payload-config";
 
@@ -62,8 +63,15 @@ export default async function Home() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-between bg-white">
-      <Navbar data={navigation} pages={pages} />
-      <HeroSliced data={homepage} chapterLinks={chapterLinks} />
+      <HeroSliced data={homepage as never} chapterLinks={chapterLinks} />
+      <AboutSection
+        data={navigation as never}
+        pages={pages}
+        heading={homepage?.hero?.description ?? (!homepage ? "En kunstnerisk utforskning av dialogens potensiale." : undefined)}
+        headingRich={homepage?.hero?.descriptionRich && convertLexicalToPlaintext({ data: homepage.hero.descriptionRich }).trim()
+          ? homepage.hero.descriptionRich
+          : undefined}
+      />
     </main>
   );
 }

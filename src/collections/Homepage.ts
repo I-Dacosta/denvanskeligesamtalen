@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { colorField } from '../fields/color'
+import { chapterTitleEditor } from '../lib/editor'
 
 export const Homepage: CollectionConfig = {
   slug: 'homepage',
@@ -57,17 +58,21 @@ export const Homepage: CollectionConfig = {
         {
           name: 'description',
           type: 'textarea',
-          label: 'Description (plain)',
+          label: 'About section heading (plain)',
           defaultValue: 'En kunstnerisk utforskning av dialogens potensiale.',
           admin: {
             description:
-              'Used only if the rich description below is left empty.',
+              'Shown below the homepage hero. Used when the formatted heading below is empty.',
           },
         },
         {
           name: 'descriptionRich',
           type: 'richText',
-          label: 'Description (rich text — fonts, sizes, colors)',
+          label: 'About section heading (formatted)',
+          editor: chapterTitleEditor,
+          admin: {
+            description: 'Optional. Takes priority over the plain heading and lets you style selected text.',
+          },
         },
         {
           name: 'image',
@@ -101,6 +106,18 @@ export const Homepage: CollectionConfig = {
       ],
     },
     {
+      name: 'navigationTextSize',
+      type: 'number',
+      label: 'Homepage navigation text size',
+      defaultValue: 18,
+      min: 8,
+      max: 72,
+      admin: {
+        description:
+            'Base font size in pixels for homepage navigation links. Displayed at 110% on desktop and 99% on mobile.',
+      },
+    },
+    {
       name: 'navigationItems',
       type: 'array',
       label: 'Navigation Items',
@@ -108,7 +125,7 @@ export const Homepage: CollectionConfig = {
       maxRows: 10,
       admin: {
         description:
-          'Each item becomes a button under the hero. Buttons scroll to story chapters 1, 2, 3 … in order.',
+          'Each item becomes a link to a chapter under the hero.',
         components: {
           RowLabel: '/components/admin/NavRowLabel#NavRowLabel',
         },

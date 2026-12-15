@@ -8,6 +8,9 @@ const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
 const nextConfig: NextConfig = {
+  devIndicators: {
+    position: "bottom-right",
+  },
   experimental: {
     serverActions: {
       bodySizeLimit: "4mb",

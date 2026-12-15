@@ -18,6 +18,16 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.homepage-navigation {
+  font-size: calc(var(--homepage-navigation-size, 18px) * 0.99);
+}
+
+@media (min-width: 48rem) {
+  .homepage-navigation {
+    font-size: calc(var(--homepage-navigation-size, 18px) * 1.1);
+  }
+}
+
 /* Base styling for CMS rich-text content (no typography plugin installed). */
 .rich-text {
   line-height: 1.7;

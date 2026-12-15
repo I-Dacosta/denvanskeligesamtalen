@@ -5,80 +5,35 @@ import { motion, AnimatePresence } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { renderRichText } from "@/lib/renderRichText";
+import { defaultNavigationContent, type NavData } from "@/lib/navigationContent";
 
-type NavData = {
-  about: {
-    sectionLabel: string;
-    heading: string;
-    subtitle: string;
-    description: any; // Rich text content
-    partnersHeading: string;
-    partnersText: string;
-  };
-  artists: Array<{
-    name: string;
-    role: string;
-    bio: any; // Rich text content
-    website?: string;
-  }>;
-};
-
-type PageLink = { title: string; slug: string };
+export type PageLink = { title: string; slug: string };
 
 export function Navbar({
   data,
   pages = [],
+  chapterNavigation,
 }: {
   data?: NavData;
   pages?: PageLink[];
+  chapterNavigation?: React.ReactNode;
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/";
 
-  const navData = data || {
-    about: {
-      sectionLabel: "Om Prosjektet",
-      heading: "Den vanskelige samtalen",
-      subtitle: "Podkast – work in progress",
-      description: [
-        "«Den vanskelige samtalen» er et kunstnerisk prosjekt som springer ut av en dyp kommunikasjonskrise mellom to venner og kollegaer, Unni Gjertsen og Runa Carlsen.",
-        "Med utgangspunkt i ulike bakgrunner og perspektiver på den israelsk-palestinske konflikten utforsker de, med hjelp fra Nansen Fredssenter, dialog som et verktøy for å unngå stillhet og ghosting.",
-        "Kjernen i prosjektet er syv podkastepisoder, hver med mål om å fremme åpne, ærlige og utfordrende samtaler. Uten press om å oppnå enighet går dialogene i dybden på temaer som identitet, traumer, polarisering og kritisk tenkning."
-      ],
-      partnersHeading: "Samarbeidspartnere",
-      partnersText: "Co Producent: ProductionSelskapet Konsept AS, Nansen Fredssenter Lillehammer."
-    },
-    artists: [
-      {
-        name: "Unni Gjertsen",
-        role: "Billedkunstner, filmskaper og forfatter",
-        bio: ["Unni Gjertsen (f. 1966, Norge) er en billedkunstner, filmskaper og forfatter basert i Oslo. Hennes tverrfaglige praksis utforsker hvordan vi oppfatter geografi og historie, ofte ved å bruke økologiske og feministiske perspektiver. Hun bruker film, performance, tekst og installasjon til å utforske hvordan narrativer om sted og historie blir konstruert og erfart."],
-        website: "https://unnigjertsen.com"
-      },
-      {
-        name: "Runa Carlsen",
-        role: "Billedkunstner",
-        bio: [
-          "Jeg undersøker hvordan sosiale og historiske strukturer former fellesskap, solidaritet og identitet. Over tid har jeg arbeidet med hvordan tekstil som materiale er tett knyttet til samfunnets økonomiske og økologiske systemer – fra antropocen til kolonialisme og kapitalisme.",
-          "Jeg arbeider på tvers av medier, hovedsakelig med tekstil, performance og video, og bruker dokumentariske, stedssensitive og relasjonelle strategier. Samarbeid med andre kunstnere og fagpersoner er en sentral del av min praksis. Jeg ønsker at arbeidene mine skal åpne for refleksjon, handling – og i siste instans, endring."
-        ],
-        website: "https://www.runacarlsen.no/"
-      }
-    ]
-  };
+  const navData = data || defaultNavigationContent;
 
   return (
     <>
-      {/* Fixed Navbar */}
-      <nav className="relative md:fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3 md:px-12 md:py-6 text-neutral-950">
-        <div className="text-[10px] md:text-sm font-bold tracking-widest uppercase leading-none md:leading-normal">
+      {!isHome && <header className={`${chapterNavigation ? "sticky grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] bg-white px-2 md:grid-cols-[1fr_auto_1fr]" : "relative grid-cols-[1fr_auto] px-4 md:fixed"} top-0 left-0 right-0 z-50 grid items-center py-[0.675rem] text-neutral-950 md:px-[2.7rem] md:py-[1.35rem]`}>
+        <div className="text-xs font-semibold tracking-wider uppercase leading-none">
           {/* Home button — shown on every page except the home page */}
           {!isHome && (
             <Link
               href="/"
-              aria-label="Tilbake til forsiden"
-              className="group flex items-center hover:opacity-70 transition-opacity"
+              aria-label="Hjem"
+              className="group inline-flex min-h-11 min-w-11 items-center transition-opacity hover:opacity-70"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -87,33 +42,47 @@ export function Navbar({
                 strokeWidth={2}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="w-5 h-5 md:w-6 md:h-6"
+                className="h-5 w-5"
                 aria-hidden="true"
               >
-                <path d="M19 12H5" />
-                <path d="m12 19-7-7 7-7" />
+                <path d="m3 10 9-7 9 7" />
+                <path d="M5 9v11h14V9" />
+                <path d="M9 20v-6h6v6" />
               </svg>
             </Link>
           )}
         </div>
-        
+        {chapterNavigation ? (
+          <>
+            <div className="min-w-0">{chapterNavigation}</div>
+            <div aria-hidden="true" />
+          </>
+        ) : (
         <button 
           onClick={() => setIsOpen(true)}
-          className="group flex items-center gap-2 text-[10px] md:text-sm font-bold tracking-widest uppercase leading-none md:leading-normal hover:opacity-70 transition-opacity"
+          aria-label="Åpne meny"
+          aria-expanded={isOpen}
+          className="group flex min-h-11 min-w-11 items-center justify-end justify-self-end transition-opacity hover:opacity-70"
         >
-          <span></span>
-          <div className="flex flex-col gap-[10px] md:gap-[12px] w-15 md:w-17">
-            <span className="block w-full h-[3px] bg-neutral-950 group-hover:w-3/4 transition-all ml-auto" />
-            <span className="block w-full h-[3px] bg-neutral-950" />
-            <span className="block w-full h-[3px] bg-neutral-950 group-hover:w-1/2 transition-all ml-auto" />
+          <div className="flex h-5 w-5 flex-col justify-between">
+            <span className="ml-auto block h-[2px] w-full bg-neutral-950 transition-all group-hover:w-3/4" />
+            <span className="block h-[2px] w-full bg-neutral-950" />
+            <span className="ml-auto block h-[2px] w-full bg-neutral-950 transition-all group-hover:w-1/2" />
           </div>
         </button>
-      </nav>
+        )}
+      </header>}
 
       {/* Full Screen Overlay */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Informasjon"
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setIsOpen(false);
+            }}
             initial={{ opacity: 0, y: "-100%" }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: "-100%" }}
@@ -124,6 +93,7 @@ export function Navbar({
             <div className="absolute top-6 right-6 md:top-12 md:right-12 z-50">
               <button 
                 onClick={() => setIsOpen(false)}
+                autoFocus
                 className="group flex items-center gap-2 text-sm font-bold tracking-widest uppercase hover:text-black transition-colors"
               >
                 <span>Lukk</span>

@@ -4,10 +4,9 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { RichText } from "@/components/RichText";
 import { slugify } from "@/lib/slugify";
 
-type ChapterLink = { label: string; slug: string };
+export type ChapterLink = { label: string; slug: string };
 
 type SponsorItem = {
   logo?: { url: string; alt?: string };
@@ -31,7 +30,7 @@ const DEFAULT_SPONSORS: SponsorItem[] = [
   },
 ];
 
-type HeroData = {
+export type HeroData = {
   hero: {
     subtitle: string;
     mainTitle: string;
@@ -41,6 +40,7 @@ type HeroData = {
     imageCredit?: string;
   };
   navigationItems: Array<{ number: string; label: string }>;
+  navigationTextSize?: number | null;
   theme?: {
     backgroundColor?: string;
     textColor?: string;
@@ -81,6 +81,7 @@ export function HeroSliced({
       { number: "02", label: "Performance" },
       { number: "03", label: "Teater" },
     ],
+    navigationTextSize: 18,
     sponsor: {
       heading: "Støttet av",
     },
@@ -127,22 +128,14 @@ export function HeroSliced({
                  </React.Fragment>
                ))}
              </h1>
-             {heroData.hero.descriptionRich ? (
-               <div className="rich-text mt-10 text-lg md:text-xl text-neutral-600 max-w-md font-light leading-relaxed">
-                 <RichText data={heroData.hero.descriptionRich as never} />
-               </div>
-             ) : (
-               <p className="mt-10 text-lg md:text-xl text-neutral-600 max-w-md font-light leading-relaxed">
-                 {heroData.hero.description}
-               </p>
-             )}
            </motion.div>
 
            <motion.div 
              initial={{ opacity: 0 }}
              animate={{ opacity: 1 }}
              transition={{ delay: 0.5, duration: 1 }}
-             className="mt-16 flex flex-col gap-3 text-xs md:text-sm text-neutral-500 uppercase tracking-widest font-mono"
+             className="homepage-navigation mt-16 flex flex-col gap-[0.7875rem] text-neutral-500 uppercase tracking-widest font-mono"
+             style={{ "--homepage-navigation-size": `${heroData.navigationTextSize ?? 18}px` } as React.CSSProperties}
            >
              {heroData.navigationItems.map((item, i) => {
                // Prefer a chapter whose subtitle matches the button label;
@@ -157,10 +150,10 @@ export function HeroSliced({
                  <Link
                    key={item.number || i}
                    href={href}
-                   className="group flex items-center gap-4 text-left uppercase tracking-widest transition-colors hover:text-neutral-900"
+                   className="group flex items-center gap-[1.05rem] text-left uppercase tracking-widest transition-colors hover:text-neutral-900"
                  >
                     <span className="text-neutral-400">{item.number}</span>
-                    <div className="h-[1px] w-8 bg-neutral-300 transition-all group-hover:w-12 group-hover:bg-neutral-900"></div>
+                    <div className="h-[1px] w-[2.1rem] bg-neutral-300 transition-all group-hover:w-[3.15rem] group-hover:bg-neutral-900"></div>
                     <span>{item.label}</span>
                  </Link>
                );
@@ -171,7 +164,7 @@ export function HeroSliced({
              initial={{ opacity: 0 }}
              animate={{ opacity: 1 }}
              transition={{ delay: 0.8, duration: 1 }}
-             className="mt-16 pt-8 border-t border-neutral-200"
+             className="mt-16 lg:mt-auto pt-8 border-t border-neutral-200"
            >
              <p className="text-xs text-neutral-400 uppercase tracking-wider mb-3">
                {heroData.sponsor.heading}
@@ -205,16 +198,6 @@ export function HeroSliced({
              </div>
            </motion.div>
 
-           {/* Footnote pinned to the bottom of the column (mt-auto) so it lines
-               up with the bottom of the sliced image in the right column. */}
-           <motion.p
-             initial={{ opacity: 0 }}
-             animate={{ opacity: 1 }}
-             transition={{ delay: 1, duration: 1 }}
-             className="mt-auto pt-8 text-xs text-neutral-400 uppercase tracking-wider"
-           >
-             {heroData.sponsor.footnote || "Webside under utvikling"}
-           </motion.p>
         </div>
 
         {/* Sliced Image Right */}

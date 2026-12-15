@@ -64,8 +64,11 @@ export default async function ChapterPage({
 
   return (
     <main className="flex min-h-screen flex-col bg-white text-neutral-950">
-      <Navbar data={navigation as never} pages={pages} />
-      <ChapterNav chapters={chapters} activeSlug={slug} />
+      <Navbar
+        data={navigation as never}
+        pages={pages}
+        chapterNavigation={<ChapterNav chapters={chapters} activeSlug={slug} />}
+      />
       <ChapterArticle chapter={chapter} />
     </main>
   );

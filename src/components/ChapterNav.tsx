@@ -22,8 +22,8 @@ export function ChapterNav({
   if (!chapters || chapters.length === 0) return null;
 
   return (
-    <nav className="w-full px-4 pt-8 md:pt-28" aria-label="Kapitler">
-      <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-base sm:gap-x-10 sm:text-lg md:text-xl">
+    <nav aria-label="Kapitler">
+      <ul className="flex flex-wrap items-center justify-center gap-x-[clamp(0.3rem,2vw,1rem)] gap-y-2 text-[clamp(0.875rem,4.1vw,1rem)] md:gap-x-8 md:text-[1.375rem]">
         {chapters.map((c) => {
           const slug = slugify(c.subtitle);
           const isActive = slug === activeSlug;
