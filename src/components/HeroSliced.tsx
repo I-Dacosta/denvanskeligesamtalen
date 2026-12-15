@@ -169,7 +169,7 @@ export function HeroSliced({
              <p className="text-xs text-neutral-400 uppercase tracking-wider mb-3">
                {heroData.sponsor.heading}
              </p>
-             <div className="flex flex-wrap items-center gap-8">
+             <div className={`flex items-center gap-3 sm:flex-wrap sm:gap-8 ${sponsorItems.length > 3 ? "flex-wrap" : "flex-nowrap"}`}>
                {sponsorItems.map((sponsor, i) => {
                  const src =
                    sponsor.logo?.url || sponsor.logoUrl || "/images/fritt-ord.png";
@@ -179,7 +179,7 @@ export function HeroSliced({
                    <img
                      src={src}
                      alt={alt}
-                     className="h-14 w-auto object-contain opacity-80 transition-opacity hover:opacity-100"
+                     className="max-h-[3.43rem] min-w-0 max-w-full shrink w-auto object-contain opacity-80 transition-opacity hover:opacity-100 sm:max-h-14"
                    />
                  );
                  return sponsor.url ? (
@@ -188,6 +188,7 @@ export function HeroSliced({
                      href={sponsor.url}
                      target="_blank"
                      rel="noopener noreferrer"
+                     className="min-w-0 shrink"
                    >
                      {logo}
                    </a>

@@ -1,13 +1,32 @@
 import type { CollectionConfig } from 'payload'
+import { chapterTitleEditor } from '../lib/editor'
 
 export const Navigation: CollectionConfig = {
   slug: 'navigation',
   admin: {
     useAsTitle: 'title',
-    description: 'Manage navigation and about content',
+    description: 'Manage the homepage project section and artist information.',
   },
   access: {
     read: () => true,
+  },
+  hooks: {
+    afterRead: [
+      async ({ doc, req }) => {
+        if (doc.about?.homepageHeading != null && doc.about?.homepageHeadingRich != null) return doc
+
+        // Existing sites stored the project heading in the Homepage collection.
+        // Show that value in this editor until a dedicated value is saved here.
+        const homepage = await req.payload.find({ collection: 'homepage', limit: 1, depth: 0, req })
+        const hero = homepage.docs[0]?.hero
+        doc.about = {
+          ...doc.about,
+          homepageHeading: doc.about?.homepageHeading ?? hero?.description,
+          homepageHeadingRich: doc.about?.homepageHeadingRich ?? hero?.descriptionRich,
+        }
+        return doc
+      },
+    ],
   },
   fields: [
     {
@@ -33,8 +52,22 @@ export const Navigation: CollectionConfig = {
         {
           name: 'heading',
           type: 'text',
-          label: 'Heading',
+          label: 'Legacy menu heading',
           defaultValue: 'Den vanskelige samtalen',
+          admin: { description: 'Used by the menu on additional pages. The homepage heading is edited below.' },
+        },
+        {
+          name: 'homepageHeading',
+          type: 'textarea',
+          label: 'Homepage project heading (plain)',
+          admin: { description: 'Shown above the project description on the homepage. Used when the formatted heading is empty.' },
+        },
+        {
+          name: 'homepageHeadingRich',
+          type: 'richText',
+          label: 'Homepage project heading (formatted)',
+          editor: chapterTitleEditor,
+          admin: { description: 'Optional. Takes priority over the plain heading and lets you style selected text.' },
         },
         {
           name: 'subtitle',

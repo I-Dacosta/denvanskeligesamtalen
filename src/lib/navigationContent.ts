@@ -6,6 +6,8 @@ export type NavData = {
   about: {
     sectionLabel: string;
     heading: string;
+    homepageHeading?: string | null;
+    homepageHeadingRich?: import('@payloadcms/richtext-lexical/lexical').SerializedEditorState | null;
     subtitle: string;
     description: RichContent;
     partnersHeading: string;

@@ -3,7 +3,7 @@ import { RichText, type JSXConvertersFunction } from "@payloadcms/richtext-lexic
 import type { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical";
 import { defaultNavigationContent, type NavData } from "@/lib/navigationContent";
 import { renderRichText } from "@/lib/renderRichText";
-import { titleConverters } from "@/lib/richTextConverters";
+import { chapterConverters, titleConverters } from "@/lib/richTextConverters";
 
 const aboutTitleConverters: JSXConvertersFunction = (args) => ({
   ...titleConverters(args),
@@ -13,6 +13,13 @@ const aboutTitleConverters: JSXConvertersFunction = (args) => ({
   upload: () => null,
   horizontalrule: () => null,
 });
+
+function renderAboutContent(content: NavData["about"]["description"]) {
+  if (content && !Array.isArray(content) && typeof content === "object" && content.root) {
+    return <RichText data={content as SerializedEditorState} converters={chapterConverters} disableContainer />;
+  }
+  return renderRichText(content);
+}
 
 export function AboutSection({
   data,
@@ -50,7 +57,7 @@ export function AboutSection({
               </p>
             ) : null}
             <div>
-              {renderRichText(content.about.description)}
+              {renderAboutContent(content.about.description)}
             </div>
             {content.about.partnersHeading || content.about.partnersText ? (
               <div className="mt-10 border-t border-neutral-200 pt-8">
@@ -74,7 +81,7 @@ export function AboutSection({
                   {artist.role}
                 </p>
                 <div className="space-y-4 text-base leading-relaxed text-neutral-700">
-                  {renderRichText(artist.bio)}
+                  {renderAboutContent(artist.bio)}
                 </div>
                 {artist.website ? (
                   <a

@@ -62,7 +62,7 @@ export const Homepage: CollectionConfig = {
           defaultValue: 'En kunstnerisk utforskning av dialogens potensiale.',
           admin: {
             description:
-              'Shown below the homepage hero. Used when the formatted heading below is empty.',
+              'Original heading used until a heading is saved in Navigation → Om Prosjektet Section.',
           },
         },
         {
@@ -71,7 +71,7 @@ export const Homepage: CollectionConfig = {
           label: 'About section heading (formatted)',
           editor: chapterTitleEditor,
           admin: {
-            description: 'Optional. Takes priority over the plain heading and lets you style selected text.',
+            description: 'Original formatted heading used until a heading is saved in Navigation → Om Prosjektet Section.',
           },
         },
         {

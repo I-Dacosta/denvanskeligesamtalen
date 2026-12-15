@@ -1,6 +1,7 @@
 import { HeroSliced } from "@/components/HeroSliced";
 import { AboutSection } from "@/components/AboutSection";
 import { slugify } from "@/lib/slugify";
+import type { NavData } from "@/lib/navigationContent";
 import { convertLexicalToPlaintext } from "@payloadcms/richtext-lexical/plaintext";
 import { getPayload } from "payload";
 import config from "@payload-config";
@@ -61,15 +62,17 @@ export default async function Home() {
     // Components will use fallback data
   }
 
+  const project = (navigation as unknown as NavData | null)?.about;
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-between bg-white">
       <HeroSliced data={homepage as never} chapterLinks={chapterLinks} />
       <AboutSection
         data={navigation as never}
         pages={pages}
-        heading={homepage?.hero?.description ?? (!homepage ? "En kunstnerisk utforskning av dialogens potensiale." : undefined)}
-        headingRich={homepage?.hero?.descriptionRich && convertLexicalToPlaintext({ data: homepage.hero.descriptionRich }).trim()
-          ? homepage.hero.descriptionRich
+        heading={project?.homepageHeading ?? homepage?.hero?.description ?? (!homepage ? "En kunstnerisk utforskning av dialogens potensiale." : undefined)}
+        headingRich={project?.homepageHeadingRich && convertLexicalToPlaintext({ data: project.homepageHeadingRich }).trim()
+          ? project.homepageHeadingRich
           : undefined}
       />
     </main>
