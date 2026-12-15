@@ -13,7 +13,7 @@ export const Navigation: CollectionConfig = {
   hooks: {
     afterRead: [
       async ({ doc, req }) => {
-        if (doc.about?.homepageHeading != null && doc.about?.homepageHeadingRich != null) return doc
+        if (doc.about?.homepageHeading != null) return doc
 
         // Existing sites stored the project heading in the Homepage collection.
         // Show that value in this editor until a dedicated value is saved here.
